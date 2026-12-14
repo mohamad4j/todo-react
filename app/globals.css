@@ -1,0 +1,104 @@
+@import "tailwindcss";
+@import "../public/styles/fonts.css";
+/* ۱. فعال‌سازی دارک مود بر اساس کلاس dark روی تگ html */
+@variant dark (&:where(.dark, .dark *));
+
+
+@layer base {
+    :root {
+        /* Backgrounds (Warm Stone / Bone) */
+        --color-bg-app: #f7f6f2;
+        --color-bg-surface: #ffffff;
+        --color-bg-surface-muted: #eeede8;
+
+        /* Text */
+        --color-text-main: #181916;
+        --color-text-muted: #6b6d66;
+        --color-text-subtle: #9ca096;
+
+        /* Borders */
+        --color-border-main: #e2e1da;
+        --color-border-strong: #c8c7bd;
+
+        /* Primary: Deep Forest / Botanical Green */
+        --color-primary: #1e3a2f;
+        --color-primary-hover: #142720;
+        --color-primary-soft: #e5ede8;
+        --color-primary-fg: #ffffff;
+
+        /* Accent: Warm Ochre / Amber */
+        --color-accent: #d97706;
+        --color-accent-soft: #fef3c7;
+
+        /* Status Colors */
+        --color-status-success: #15803d;
+        --color-status-warning: #b45309;
+        --color-status-danger: #b91c1c;
+    }
+
+    .dark {
+        /* Backgrounds (Deep Obsidian / Earth Charcoal) */
+        --color-bg-app: #121312;
+        --color-bg-surface: #1a1c1a;
+        --color-bg-surface-muted: #242724;
+
+        /* Text */
+        --color-text-main: #f0f2ed;
+        --color-text-muted: #9fa398;
+        --color-text-subtle: #63685e;
+
+        /* Borders */
+        --color-border-main: #2b2f2b;
+        --color-border-strong: #3e443e;
+
+        /* Primary: Sage Luminous Green (روشن‌تر در دارک‌مود تا روی تیره کنتراست عالی بدهد) */
+        --color-primary: #2e604d;
+        --color-primary-hover: #38735d;
+        --color-primary-soft: #172b22;
+        --color-primary-fg: #f0fdf4;
+
+        /* Accent */
+        --color-accent: #f59e0b;
+        --color-accent-soft: #2e2410;
+
+        /* Status Colors */
+        --color-status-success: #4ade80;
+        --color-status-warning: #fbbf24;
+        --color-status-danger: #f87171;
+    }
+}
+
+/* نگاشت متغیرها در موتور Tailwind v4 */
+@theme {
+    --color-app: var(--color-bg-app);
+    --color-surface: var(--color-bg-surface);
+    --color-surface-muted: var(--color-bg-surface-muted);
+
+    --color-text-main: var(--color-text-main);
+    --color-text-muted: var(--color-text-muted);
+    --color-text-subtle: var(--color-text-subtle);
+
+    --color-border-main: var(--color-border-main);
+    --color-border-strong: var(--color-border-strong);
+
+    --color-primary: var(--color-primary);
+    --color-primary-hover: var(--color-primary-hover);
+    --color-primary-soft: var(--color-primary-soft);
+    --color-primary-fg: var(--color-primary-fg);
+
+    --color-accent: var(--color-accent);
+    --color-accent-soft: var(--color-accent-soft);
+
+    --color-status-success: var(--color-status-success);
+    --color-status-warning: var(--color-status-warning);
+    --color-status-danger: var(--color-status-danger);
+}
+
+
+/* استایل پایه بدنه */
+body {
+    background-color: var(--color-bg-app);
+    color: var(--color-text-main);
+    font-family: Inter, sans-serif;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
