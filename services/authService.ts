@@ -18,9 +18,13 @@ export const authService = {
         });
     },
     async getCurrentUser() {
-        return apiFetch<User>(ENDPOINTS.USER.ME, {
-            method: "GET",
-            cache: "no-store",
-        })
+        try {
+            return await apiFetch<User>(ENDPOINTS.USER.ME, {
+                method: "GET",
+                cache: "no-store",
+            })
+        } catch (error) {
+            return null
+        }
     }
 }

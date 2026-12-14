@@ -14,3 +14,14 @@ export const loginSchema = z.object({
 });
 
 export type LoginInput = z.infer<typeof loginSchema>;
+
+export const categorySchema = z.object({
+    name: z
+        .string()
+        .trim()
+        .min(1, "Please enter a name"),
+
+    color: z
+        .string()
+        .min(1, "Enter select a color"),
+});

@@ -5,5 +5,8 @@ export const ENDPOINTS = {
     },
     USER: {
         ME: "/user/me",
+    },
+    CATEGORY: {
+        CREATE: "/categories",
     }
 }

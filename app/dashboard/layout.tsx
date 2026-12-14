@@ -6,11 +6,12 @@ import type {User} from "@/types/user";
 import {UserProvider} from "@/providers/UserProvider";
 import UiButton from '@/components/ui/button/Button'
 import {logoutAction} from "@/app/actions/auth-actions";
+import {Routes} from "@/constants/routes";
 
 const navigation = [
-    { label: 'Overview', href: '/dashboard' },
-    { label: 'Tasks', href: '/dashboard/tasks' },
-    { label: 'Settings', href: '/dashboard/settings' },
+    { label: 'Overview', href: Routes.Dashboard },
+    { label: 'Categories', href: Routes.Categories },
+    { label: 'Tasks', href: Routes.Tasks },
 ] as const
 async function UserBox() {
     const response = await authService.getCurrentUser()
@@ -19,7 +20,7 @@ async function UserBox() {
     return (
         <UserProvider user={user}>
             <span className={'flex gap-2 items-center'}>
-                <span className={'w-10 h-10 rounded-full bg-primary text-surface inline-flex justify-center items-center'}>{user.name.substring(0,1).toUpperCase()}</span>
+                <span className={'w-10 h-10 rounded-full bg-primary text-surface inline-flex justify-center items-center'}>{user?.name.substring(0,1).toUpperCase()}</span>
                 <span>{user?.name}</span>
             </span>
         </UserProvider>
