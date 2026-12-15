@@ -31,6 +31,7 @@
         --color-accent-soft: #fef3c7;
 
         /* Status Colors */
+        --color-status-info: #157580;
         --color-status-success: #15803d;
         --color-status-warning: #b45309;
         --color-status-danger: #b91c1c;
@@ -62,6 +63,7 @@
         --color-accent-soft: #2e2410;
 
         /* Status Colors */
+        --color-status-info: #4ab4de;
         --color-status-success: #4ade80;
         --color-status-warning: #fbbf24;
         --color-status-danger: #f87171;
@@ -89,6 +91,7 @@
     --color-accent: var(--color-accent);
     --color-accent-soft: var(--color-accent-soft);
 
+    --color-status-info: var(--color-status-info);
     --color-status-success: var(--color-status-success);
     --color-status-warning: var(--color-status-warning);
     --color-status-danger: var(--color-status-danger);

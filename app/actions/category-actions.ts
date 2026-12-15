@@ -2,6 +2,8 @@
 
 import { categorySchema } from '@/utils/validations'
 import { categoryServices } from '@/services/categoryServices'
+import type { Category } from '@/types/category'
+import { revalidatePath} from "next/cache";
 
 export type CategoryCreateState = {
     status: 'idle' | 'success' | 'error' | 'validation'
@@ -26,6 +28,7 @@ export async function categoryCreate(
 
     try {
         const response = await categoryServices.add(validated.data)
+        revalidatePath('/dashboard/categories')
 
         return {
             status: 'success',
@@ -36,5 +39,56 @@ export async function categoryCreate(
             status: 'error',
             message: 'Could not create the category. Please try again.',
         }
+    }
+}
+export async function categoryUpdate(
+    id: number,
+    _prevState: CategoryCreateState,
+    formData: FormData,
+): Promise<CategoryCreateState> {
+    const validated = categorySchema.safeParse({
+        name: String(formData.get('name') ?? ''),
+        color: String(formData.get('color') ?? ''),
+    })
+
+    if (!validated.success) {
+        return {
+            status: 'validation',
+            message: validated.error.issues[0]?.message ?? 'Invalid category data.',
+        }
+    }
+
+    try {
+        const response = await categoryServices.update(validated.data, id)
+
+        revalidatePath('/dashboard/categories')
+
+        return {
+            status: 'success',
+            message: response.message || 'Category updated successfully.',
+        }
+    } catch {
+        return {
+            status: 'error',
+            message: 'Could not update the category. Please try again.',
+        }
+    }
+
+}
+export async function categoryDelete(categoryId: Category['id']) {
+    try {
+        // اگر متد سرویس‌ات اسم دیگری دارد، همین خط را تغییر بده.
+        await categoryServices.remove(categoryId)
+    } catch {
+        return {
+            status: 'error' as const,
+            message: 'Could not delete the category.',
+        }
+    }
+
+    revalidatePath('/dashboard/categories') // مسیر واقعی صفحهٔ لیست
+    return {
+        status: 'success' as const,
+        message: 'Category deleted.',
     }
 }

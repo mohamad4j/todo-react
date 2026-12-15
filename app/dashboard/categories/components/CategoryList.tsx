@@ -1,9 +1,11 @@
 import {categoryServices} from "@/services/categoryServices";
 import UiCard from "@/components/ui/card/Card";
 import {Category} from "@/types/category";
-import {Suspense} from "react";
+import {Suspense, useId} from "react";
 import {colors} from "@/constants/category";
 import { Edit, Trash } from "lucide-react";
+import CategoryDeleteDialog from './CategoryDeleteDialog'
+import CategoryEditDialog from './CategoryEditDialog'
 
 function getBgColor(color: string) {
     return colors.find((item) => item.color === color)?.bg ?? 'bg-gray-400'
@@ -19,7 +21,7 @@ async function List () {
     return (
         <ul className="mt-2 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {categories.map((category) => (
-                <li key={category.color}>
+                <li key={category.id}>
                     <UiCard>
                         <div className="flex items-center justify-between gap-3">
                             <div className="flex min-w-0 items-center gap-3">
@@ -31,8 +33,29 @@ async function List () {
                             </div>
 
                             <div className="flex gap-2 items-center">
-                                <Edit className="cursor-pointer"/>
-                                <Trash className="cursor-pointer"/>
+                                <CategoryEditDialog
+                                    category={category}
+                                    trigger={
+                                        <button
+                                            type="button"
+                                            aria-label={`Edit ${category.name}`}
+                                        >
+                                            <Edit className="size-6 cursor-pointer hover:text-status-info" aria-hidden="true" />
+                                        </button>
+                                    }
+                                />
+                                <CategoryDeleteDialog
+                                    categoryId={category.id}
+                                    categoryName={category.name}
+                                    trigger={
+                                        <button
+                                            type="button"
+                                            aria-label={`Delete ${category.name}`}
+                                        >
+                                            <Trash className="size-6 cursor-pointer hover:text-accent" aria-hidden="true" />
+                                        </button>
+                                    }
+                                />
                             </div>
                         </div>
                     </UiCard>

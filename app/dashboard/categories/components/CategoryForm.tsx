@@ -3,26 +3,36 @@ import UiCard from "@/components/ui/card/Card";
 import UiButton from "@/components/ui/button/Button";
 import FormInput from "@/components/ui/form/Input";
 import { Plus } from 'lucide-react'
-import {useState,useEffect,useActionState} from "react";
+import {useState,useEffect,useActionState,useId} from "react";
 import { toast } from 'sonner'
 import {
     categoryCreate,
+    categoryUpdate,
     type CategoryCreateState,
 } from '@/app/actions/category-actions'
 
 import {colors} from "@/constants/category";
 
+import type { Category } from '@/types/category'
+
+type CategoryFormProps = {
+    category?: Pick<Category, 'id' | 'name' | 'color'>
+    onSuccess?: () => void
+}
 
 
+export default function CategoryForm({category, onSuccess}: CategoryFormProps) {
+    const isEditing = category !== undefined
+    const [name, setName] = useState(category?.name ?? '')
+    const [selectedColor, setSelectedColor] = useState(category?.color ?? '')
 
-export default function NewFormCategory() {
-    const [name, setName] = useState('')
-    const [selectedColor, setSelectedColor] = useState('')
     const [state, formAction, isPending] =   useActionState<CategoryCreateState, FormData>(
         async (prevState, formData) => {
-            const result = await categoryCreate(prevState, formData)
+            const result = category
+            ? await categoryUpdate(category.id, prevState, formData)
+            : await categoryCreate(prevState, formData)
 
-            if (result.status === 'success') {
+            if (result.status === 'success' && !category) {
                 setName('')
                 setSelectedColor('')
             }
@@ -34,13 +44,15 @@ export default function NewFormCategory() {
     useEffect(() => {
         if (state.status === 'success') {
             toast.success(state.message)
+            onSuccess?.()
         } else if (state.status === 'error' || state.status === 'validation') {
             toast.error(state.message)
         }
-    }, [state])
+    }, [state, onSuccess])
+    const formId = useId()
 
     const colorsMap = colors.map((color) => {
-        const id = `category-color-${color.color}`
+        const id = `${formId}-category-color-${color.color}`
 
         return (
             <li key={color.color}>
@@ -70,7 +82,9 @@ export default function NewFormCategory() {
     return (
         <form className="max-w-2xl mt-2" action={formAction}>
             <UiCard>
-                <h2 className="text-lg font-bold">Add new category</h2>
+                <h2 className="text-lg font-bold">
+                    {isEditing ? 'Edit category' : 'Add new category'}
+                </h2>
                 <div className="my-3">
                     <FormInput name="name" title="name" placeholder="Enter name"   value={name}
                                onChange={(e) => setName(e.currentTarget.value)} />
@@ -81,7 +95,9 @@ export default function NewFormCategory() {
                         </ul>
                     </div>
                 </div>
-                <UiButton isLoading={isPending} leftIcon={<Plus className="size-4" aria-hidden="true" />}>Add</UiButton>
+                <UiButton isLoading={isPending} leftIcon={<Plus className="size-4" aria-hidden="true" />}>
+                    {isEditing ? 'Save changes' : 'Add category'}
+                </UiButton>
             </UiCard>
         </form>
     )

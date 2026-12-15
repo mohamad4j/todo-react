@@ -8,5 +8,7 @@ export const ENDPOINTS = {
     },
     CATEGORY: {
         CREATE: "/categories",
+        DELETE: (id: number) => `/categories/${id}`,
+        UPDATE: (id: number) => `/categories/${id}`,
     }
 }
