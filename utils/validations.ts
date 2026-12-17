@@ -25,3 +25,18 @@ export const categorySchema = z.object({
         .string()
         .min(1, "Enter select a color"),
 });
+
+export const taskSchema = z.object({
+    title: z.string().trim().min(1, "Please enter a title"),
+
+    description: z.string().trim().min(1, "Please enter a description"),
+
+    category_id: z
+        .string()
+        .regex(/^[1-9]\d*$/, "Please select a category")
+        .transform(Number)
+        .refine(Number.isSafeInteger, "Invalid category ID"),
+
+    status: z.enum(["todo", "doing", "done"]),
+});
+

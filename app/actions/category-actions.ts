@@ -1,7 +1,7 @@
 'use server'
 
 import { categorySchema } from '@/utils/validations'
-import { categoryServices } from '@/services/categoryServices'
+import { categoryService } from '@/services/categoryService'
 import type { Category } from '@/types/category'
 import { revalidatePath} from "next/cache";
 
@@ -27,7 +27,7 @@ export async function categoryCreate(
     }
 
     try {
-        const response = await categoryServices.add(validated.data)
+        const response = await categoryService.add(validated.data)
         revalidatePath('/dashboard/categories')
 
         return {
@@ -59,7 +59,7 @@ export async function categoryUpdate(
     }
 
     try {
-        const response = await categoryServices.update(validated.data, id)
+        const response = await categoryService.update(validated.data, id)
 
         revalidatePath('/dashboard/categories')
 
@@ -78,7 +78,7 @@ export async function categoryUpdate(
 export async function categoryDelete(categoryId: Category['id']) {
     try {
         // اگر متد سرویس‌ات اسم دیگری دارد، همین خط را تغییر بده.
-        await categoryServices.remove(categoryId)
+        await categoryService.remove(categoryId)
     } catch {
         return {
             status: 'error' as const,

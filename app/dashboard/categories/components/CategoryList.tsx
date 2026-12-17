@@ -1,4 +1,4 @@
-import {categoryServices} from "@/services/categoryServices";
+import {categoryService} from "@/services/categoryService";
 import UiCard from "@/components/ui/card/Card";
 import {Category} from "@/types/category";
 import {Suspense, useId} from "react";
@@ -11,7 +11,7 @@ function getBgColor(color: string) {
     return colors.find((item) => item.color === color)?.bg ?? 'bg-gray-400'
 }
 async function List () {
-    const response = await categoryServices.getAll()
+    const response = await categoryService.getAll()
     const categories : Category[] = response?.data || []
 
     if (categories.length === 0) {

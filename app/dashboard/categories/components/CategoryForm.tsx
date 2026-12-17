@@ -1,7 +1,7 @@
 'use client'
 import UiCard from "@/components/ui/card/Card";
 import UiButton from "@/components/ui/button/Button";
-import FormInput from "@/components/ui/form/Input";
+import FormInput from "@/components/ui/form/FormInput";
 import { Plus } from 'lucide-react'
 import {useState,useEffect,useActionState,useId} from "react";
 import { toast } from 'sonner'

@@ -10,5 +10,9 @@ export const ENDPOINTS = {
         CREATE: "/categories",
         DELETE: (id: number) => `/categories/${id}`,
         UPDATE: (id: number) => `/categories/${id}`,
+    },
+    TASK: {
+        CREATE: "/todos",
+        UPDATE: (id: number) => `/todos/${id}`,
     }
 }

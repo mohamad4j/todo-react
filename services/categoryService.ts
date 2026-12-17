@@ -1,7 +1,7 @@
 import {apiFetch} from "@/utils/api";
 import {ENDPOINTS} from "@/constants/endpoints";
 import {CategoryCredentials, Category} from "@/types/category";
-export const categoryServices = {
+export const categoryService = {
     async add(credentials: CategoryCredentials) {
         return apiFetch<{ data: any; message?: string }>(ENDPOINTS.CATEGORY.CREATE, {
             method: "POST",
@@ -19,7 +19,6 @@ export const categoryServices = {
         })
     },
     async update(credentials: CategoryCredentials, id: number) {
-        console.log(credentials)
         return apiFetch<{ data: any; message?: string }>(ENDPOINTS.CATEGORY.UPDATE(id), {
             method: "PUT",
             body: JSON.stringify(credentials),

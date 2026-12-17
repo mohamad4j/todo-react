@@ -6,13 +6,8 @@ import type {User} from "@/types/user";
 import {UserProvider} from "@/providers/UserProvider";
 import UiButton from '@/components/ui/button/Button'
 import {logoutAction} from "@/app/actions/auth-actions";
-import {Routes} from "@/constants/routes";
+import DashboardNavMenu from './components/DashboardNavMenu'
 
-const navigation = [
-    { label: 'Overview', href: Routes.Dashboard },
-    { label: 'Categories', href: Routes.Categories },
-    { label: 'Tasks', href: Routes.Tasks },
-] as const
 async function UserBox() {
     const response = await authService.getCurrentUser()
     const currentUser = response?.data
@@ -29,17 +24,7 @@ async function UserBox() {
 function DashboardNav() {
     return (
         <>
-            <nav aria-label="Dashboard navigation" className="space-y-1">
-                {navigation.map(({label, href}) => (
-                    <Link
-                        key={href}
-                        href={href}
-                        className="block rounded-lg px-3 py-2 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800"
-                    >
-                        {label}
-                    </Link>
-                ))}
-            </nav>
+            <DashboardNavMenu />
             <div className="absolute bottom-4">
                 <Suspense fallback={<div>Loading...</div>}>
                     <UserBox />
