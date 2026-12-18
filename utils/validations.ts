@@ -38,5 +38,10 @@ export const taskSchema = z.object({
         .refine(Number.isSafeInteger, "Invalid category ID"),
 
     status: z.enum(["todo", "doing", "done"]),
+    priority: z.enum(["low", "medium", "high"]),
+    due_date: z.preprocess(
+        (value) => (value === "" || value === null ? null : value),
+        z.iso.datetime({ local: true, precision: -1 }).nullable(),
+    ),
 });
 

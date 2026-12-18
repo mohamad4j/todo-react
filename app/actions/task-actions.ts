@@ -14,8 +14,10 @@ export async function taskCreate (
         const validated = taskSchema.safeParse({
             title: String(formData.get('title') ?? ''),
             description: String(formData.get('description') ?? ''),
-            category_id: formData.get('category_id') ?? "",
+            category_id: formData.get('category_id'),
             status: String(formData.get('status') ?? 'todo'),
+            priority: String(formData.get('priority') ?? 'medium'),
+            due_date: formData.get('due_date'),
         })
         if (!validated.success) {
         return {
@@ -48,7 +50,9 @@ export async function taskUpdate (
         title: String(formData.get('title') ?? ''),
         description: String(formData.get('description') ?? ''),
         category_id: Number(formData.get('category_id') ?? 1),
-        status: String(formData.get('status') ?? 'idle'),
+        status: String(formData.get('status') ?? 'doing'),
+        priority: String(formData.get('priority') ?? 'medium'),
+        due_time: String(formData.get('due_time') ?? ''),
     })
 
     if (!validated.success) {

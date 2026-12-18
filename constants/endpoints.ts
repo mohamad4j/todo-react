@@ -12,6 +12,7 @@ export const ENDPOINTS = {
         UPDATE: (id: number) => `/categories/${id}`,
     },
     TASK: {
+        ALL: "/todos",
         CREATE: "/todos",
         UPDATE: (id: number) => `/todos/${id}`,
     }

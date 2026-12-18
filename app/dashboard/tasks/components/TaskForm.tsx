@@ -10,15 +10,16 @@ import {
 } from '@/app/actions/category-actions'
 
 
-import {Task, TASK_STATUS_OPTIONS} from '@/types/task'
+import {Task, TASK_PRIORITY_OPTIONS, TASK_STATUS_OPTIONS} from '@/types/task'
 import FormTextarea from "@/components/ui/form/FormTextarea";
 import FormSelect from "@/components/ui/form/FormSelct";
 import {Category} from "@/types/category";
 import {colors} from "@/constants/category";
 import {taskCreate, taskUpdate} from "@/app/actions/task-actions";
+import FormDateTimeInput from "@/components/ui/form/FormDateTimeInput";
 
 type TaskFormProps = {
-    task?: Pick<Task, 'id' | 'title' | 'description' | 'category_id' | 'status'>
+    task?: Pick<Task, 'id' | 'title' | 'description' | 'category_id' | 'status' | 'priority' | 'due_date'>
     categories: readonly Pick<Category, 'id' | 'name' | 'color'>[]
     onSuccess?: () => void
 }
@@ -58,10 +59,7 @@ export default function TaskForm({task, categories, onSuccess}: TaskFormProps) {
     return (
         <form className="max-w-2xl mt-2" action={formAction}>
             <UiCard>
-                <h2 className="text-lg font-bold">
-                    {isEditing ? 'Edit task' : 'Add new task'}
-                </h2>
-                <div className="my-3 space-y-3">
+                <div className="my-3 space-y-4">
                     <FormInput
                         name="title"
                         title="Title"
@@ -99,13 +97,33 @@ export default function TaskForm({task, categories, onSuccess}: TaskFormProps) {
                             </span>
                         )}
                     />
-                    <FormSelect
-                        name="status"
-                        title="Status"
-                        options={TASK_STATUS_OPTIONS}
-                        defaultValue={task?.status ?? 'todo'}
-                        required
+                    <FormDateTimeInput
+                        name="due_date"
+                        label="Due date and time"
                     />
+                    <div className="flex items-center gap-2 justify-between">
+                        <div  className="w-full">
+                            <FormSelect
+                                name="status"
+                                title="Status"
+                                options={TASK_STATUS_OPTIONS}
+                                defaultValue={task?.status ?? 'todo'}
+                                required
+
+                            />
+                        </div>
+                        <div className="w-full">
+                            <FormSelect
+                                name="priority"
+                                title="priority"
+                                options={TASK_PRIORITY_OPTIONS}
+                                defaultValue={task?.priority ?? 'medium'}
+                                required
+
+                            />
+                        </div>
+                    </div>
+
                 </div>
                 <UiButton isLoading={isPending} leftIcon={<Plus className="size-4" aria-hidden="true" />}>
                     {isEditing ? 'Save changes' : 'Add task'}
