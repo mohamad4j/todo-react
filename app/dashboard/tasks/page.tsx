@@ -35,11 +35,12 @@ async function TaskPageContent() {
                         </Button>
                     }
                     categories={categories ?? []}
+                    task={null}
                 />
             </div>
 
             <div className="mt-8">
-                <TaskList tasks={tasks ?? []} />
+                <TaskList tasks={tasks ?? []} categories={categories ?? []}/>
             </div>
         </>
     );

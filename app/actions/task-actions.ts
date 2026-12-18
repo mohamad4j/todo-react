@@ -3,6 +3,9 @@
 import { taskSchema} from "@/utils/validations";
 import {revalidatePath} from "next/cache";
 import {taskService} from "@/services/taskService";
+import type {Category} from "@/types/category";
+import {categoryService} from "@/services/categoryService";
+import {Task} from "@/types/task";
 export type TaskCreateState = {
     status: 'idle' | 'success' | 'error' | 'validation'
     message: string
@@ -14,7 +17,7 @@ export async function taskCreate (
         const validated = taskSchema.safeParse({
             title: String(formData.get('title') ?? ''),
             description: String(formData.get('description') ?? ''),
-            category_id: formData.get('category_id'),
+            category_id: formData.get('category_id') ?? null,
             status: String(formData.get('status') ?? 'todo'),
             priority: String(formData.get('priority') ?? 'medium'),
             due_date: formData.get('due_date'),
@@ -49,12 +52,12 @@ export async function taskUpdate (
     const validated = taskSchema.safeParse({
         title: String(formData.get('title') ?? ''),
         description: String(formData.get('description') ?? ''),
-        category_id: Number(formData.get('category_id') ?? 1),
-        status: String(formData.get('status') ?? 'doing'),
+        category_id: formData.get('category_id') ?? null,
+        status: String(formData.get('status') ?? 'todo'),
         priority: String(formData.get('priority') ?? 'medium'),
-        due_time: String(formData.get('due_time') ?? ''),
+        due_date: formData.get('due_date'),
     })
-
+    console.log('update', formData)
     if (!validated.success) {
         return {
             status: 'validation',
@@ -70,10 +73,27 @@ export async function taskUpdate (
             status: 'success',
             message: response.message || 'Task updated successfully.',
         }
-    } catch {
+    } catch (error: any){
         return {
             status: 'error',
-            message: 'Could not update the task. Please try again.',
+            message: error?.message || 'Could not update the task. Please try again.',
         }
+    }
+}
+export async function taskDelete(taskId: Task['id']) {
+    try {
+        // اگر متد سرویس‌ات اسم دیگری دارد، همین خط را تغییر بده.
+        await taskService.remove(taskId)
+    } catch (error: any) {
+        return {
+            status: 'error' as const,
+            message: error?.message || 'Could not delete the task.',
+        }
+    }
+
+    revalidatePath('/dashboard/task') // مسیر واقعی صفحهٔ لیست
+    return {
+        status: 'success' as const,
+        message: 'Task deleted.',
     }
 }

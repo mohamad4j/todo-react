@@ -9,7 +9,6 @@ export const taskService = {
       });
     },
     async add(credentials: TaskCredentials) {
-        console.log(credentials)
         return apiFetch<{ data: any; message?: string }>(ENDPOINTS.TASK.CREATE, {
             method: "POST",
             body: JSON.stringify(credentials),
@@ -17,8 +16,13 @@ export const taskService = {
     },
     async update(credentials: TaskCredentials, id: number) {
         return apiFetch<{ data: any; message?: string }>(ENDPOINTS.TASK.UPDATE(id), {
-            method: "POST",
+            method: "PUT",
             body: JSON.stringify(credentials),
+        })
+    },
+    async remove(id: number) {
+        return apiFetch<{ success: string, message: string}>(ENDPOINTS.TASK.DELETE(id), {
+            method: "DELETE",
         })
     },
 }

@@ -5,8 +5,7 @@ export interface Task {
     title: string;
     description: string;
     category: Category;
-    category_id: number;
-    is_completed: boolean;
+    category_id: number | null;
     priority: string;
     status: string;
     due_date: string | null;

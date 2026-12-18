@@ -29,13 +29,17 @@ export const categorySchema = z.object({
 export const taskSchema = z.object({
     title: z.string().trim().min(1, "Please enter a title"),
 
-    description: z.string().trim().min(1, "Please enter a description"),
+    description: z.string().trim(),
 
-    category_id: z
-        .string()
-        .regex(/^[1-9]\d*$/, "Please select a category")
-        .transform(Number)
-        .refine(Number.isSafeInteger, "Invalid category ID"),
+    category_id: z.preprocess(
+        (value) => (value === "" || value == null ? null : value),
+        z
+            .string()
+            .regex(/^[1-9]\d*$/, "Invalid category ID")
+            .transform(Number)
+            .refine(Number.isSafeInteger, "Invalid category ID")
+            .nullable(),
+    ),
 
     status: z.enum(["todo", "doing", "done"]),
     priority: z.enum(["low", "medium", "high"]),

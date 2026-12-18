@@ -19,43 +19,53 @@ import {taskCreate, taskUpdate} from "@/app/actions/task-actions";
 import FormDateTimeInput from "@/components/ui/form/FormDateTimeInput";
 
 type TaskFormProps = {
-    task?: Pick<Task, 'id' | 'title' | 'description' | 'category_id' | 'status' | 'priority' | 'due_date'>
+    task?: Pick<Task, 'id' | 'title' | 'description' | 'category' | 'status' | 'priority' | 'due_date'>
     categories: readonly Pick<Category, 'id' | 'name' | 'color'>[]
     onSuccess?: () => void
+}
+function toLocalDateTimeInput(value: string | null | undefined): string {
+    if (!value) return "";
+
+    const date = new Date(value);
+    if (Number.isNaN(date.getTime())) return "";
+
+    const pad = (n: number) => String(n).padStart(2, "0");
+
+    return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`
+        + `T${pad(date.getHours())}:${pad(date.getMinutes())}`;
 }
 
 export default function TaskForm({task, categories, onSuccess}: TaskFormProps) {
     const isEditing = task !== undefined
     const [title, setTitle] = useState(task?.title ?? '')
     const [description, setDescription] = useState(task?.description ?? '')
+    const initialCategoryId = task?.category?.id;
     const [categoryId, setCategoryId] = useState(
-        task?.category_id == null ? '' : String(task.category_id),
-    )
-    const [state, formAction, isPending] =   useActionState<CategoryCreateState, FormData>(
+        initialCategoryId == null ? "" : String(initialCategoryId),
+    );
+    const [, formAction, isPending] = useActionState<CategoryCreateState, FormData>(
         async (prevState, formData) => {
             const result = task
                 ? await taskUpdate(task.id, prevState, formData)
-                : await taskCreate(prevState, formData)
+                : await taskCreate(prevState, formData);
 
-            if (result.status === 'success' && !task) {
-                setTitle('')
-                setDescription('')
+            if (result.status === "success") {
+                if (!task) {
+                    setTitle("");
+                    setDescription("");
+                    setCategoryId("");
+                }
+
+                toast.success(result.message);
+                onSuccess?.();
+            } else if (result.status === "error" || result.status === "validation") {
+                toast.error(result.message);
             }
 
-            return result
+            return result;
         },
-        { status: 'idle', message: '' },
-    )
-    useEffect(() => {
-        if (state.status === 'success') {
-            toast.success(state.message)
-            onSuccess?.()
-        } else if (state.status === 'error' || state.status === 'validation') {
-            toast.error(state.message)
-        }
-    }, [state, onSuccess])
-
-
+        { status: "idle", message: "" },
+    );
     return (
         <form className="max-w-2xl mt-2" action={formAction}>
             <UiCard>
@@ -68,16 +78,15 @@ export default function TaskForm({task, categories, onSuccess}: TaskFormProps) {
                         onChange={(e) => setTitle(e.currentTarget.value)} />
                     <FormTextarea
                         name="description"
-                        title="Description"
+                        title="Description (optional)"
                         placeholder="Enter a description"
                         value={description}
                         rows={5}
                         onChange={(e) => setDescription(e.currentTarget.value)} />
                     <FormSelect
                         name="category_id"
-                        title="Category"
+                        title="Category (optional)"
                         placeholder="Select a category"
-                        required
                         value={categoryId}
                         onValueChange={setCategoryId}
                         options={categories.map(({ id, name, color }) => ({
@@ -99,7 +108,8 @@ export default function TaskForm({task, categories, onSuccess}: TaskFormProps) {
                     />
                     <FormDateTimeInput
                         name="due_date"
-                        label="Due date and time"
+                        label="Due date (optional)"
+                        defaultValue={toLocalDateTimeInput(task?.due_date) ?? ""}
                     />
                     <div className="flex items-center gap-2 justify-between">
                         <div  className="w-full">

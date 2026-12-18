@@ -1,6 +1,10 @@
 import {Task} from "@/types/task";
 import UiCard from "@/components/ui/card/Card";
 import { colors } from "@/constants/category";
+import TaskFormDialog from "@/app/dashboard/tasks/components/TaskFormDialog";
+import {Edit, Trash} from "lucide-react";
+import {Category} from "@/types/category";
+import TaskDeleteDialog from "@/app/dashboard/tasks/components/TaskDeleteDialog";
 
 const columns = [
     { status: "todo", title: "To do" },
@@ -14,7 +18,7 @@ function borderColor (task: Task): string {
     })
     return c?.borderColor || "#000";
 }
-export default function TaskList({ tasks }: { tasks: Task[] }) {
+export default function TaskList({ tasks, categories }: { tasks: Task[], categories: Category[] }) {
     return (
         <div className="grid grid-cols-1 items-start gap-4 md:grid-cols-3">
             {columns.map(({ status, title }) => {
@@ -34,14 +38,37 @@ export default function TaskList({ tasks }: { tasks: Task[] }) {
                             ) : (
                                 columnTasks.map((task) => (
                                     <UiCard key={task.id}>
-                                        <div className={`border-r-2 pr-3 ${borderColor(task)}`}>
-                                            <p className="font-bold text-text-main">
-                                                {task.title}
-                                            </p>
-                                            <p className="text-sm text-text-muted">
-                                                {task.description}
-                                            </p>
+                                        <div className={`border-l-4 pl-3 ${borderColor(task)}`}>
+                                            <div>
+                                                <p className="font-bold text-text-main">
+                                                    {task.title}
+                                                </p>
+                                                <p className="text-sm text-text-muted">
+                                                    {task.description}
+                                                </p>
+                                            </div>
+                                            <div className="mt-4 flex justify-end gap-2">
+                                                <TaskFormDialog
+                                                    trigger={
+                                                        <Edit className="size-6 cursor-pointer hover:text-status-info" />
+                                                    }
+                                                    categories={categories ?? []}
+                                                    task={task}
+                                                />
+                                                <TaskDeleteDialog
+                                                    taskId={task.id}
+                                                    taskName={task.title}
+                                                    trigger={
+                                                        <button
+                                                            type="button"
+                                                            aria-label={`Delete task`}
+                                                        >
+                                                            <Trash className="size-6 cursor-pointer hover:text-accent" aria-hidden="true" />
+                                                        </button>
+                                                    } />
+                                            </div>
                                         </div>
+
                                     </UiCard>
                                 ))
                             )}
