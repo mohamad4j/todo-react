@@ -34,7 +34,7 @@ export async function loginAction (prevState: any, formData: FormData)  {
     } catch (error: any) {
         return { message: error.message || 'Server Error' };
     }
-    redirect("/")
+    redirect(Routes.Home)
 }
 export async function logoutAction() {
     const cookieStore = await cookies();

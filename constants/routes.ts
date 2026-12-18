@@ -1,4 +1,5 @@
 export const Routes = {
+    Home: '/',
     Login: '/auth',
     Dashboard: '/dashboard',
     Categories: '/dashboard/categories',

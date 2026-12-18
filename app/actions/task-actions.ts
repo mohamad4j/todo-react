@@ -6,6 +6,7 @@ import {taskService} from "@/services/taskService";
 import type {Category} from "@/types/category";
 import {categoryService} from "@/services/categoryService";
 import {Task} from "@/types/task";
+import {Routes} from "@/constants/routes";
 export type TaskCreateState = {
     status: 'idle' | 'success' | 'error' | 'validation'
     message: string
@@ -31,7 +32,7 @@ export async function taskCreate (
 
     try {
         const response = await taskService.add(validated.data)
-        revalidatePath('/dashboard/tasks')
+        revalidatePath(Routes.Tasks)
 
         return {
             status: 'success',
@@ -67,7 +68,7 @@ export async function taskUpdate (
 
     try {
         const response = await taskService.update(validated.data, id)
-        revalidatePath('/dashboard/tasks')
+        revalidatePath(Routes.Tasks)
 
         return {
             status: 'success',
@@ -91,7 +92,7 @@ export async function taskDelete(taskId: Task['id']) {
         }
     }
 
-    revalidatePath('/dashboard/task') // مسیر واقعی صفحهٔ لیست
+    revalidatePath(Routes.Tasks) // مسیر واقعی صفحهٔ لیست
     return {
         status: 'success' as const,
         message: 'Task deleted.',

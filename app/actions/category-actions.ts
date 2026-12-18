@@ -4,6 +4,7 @@ import { categorySchema } from '@/utils/validations'
 import { categoryService } from '@/services/categoryService'
 import type { Category } from '@/types/category'
 import { revalidatePath} from "next/cache";
+import {Routes} from "@/constants/routes";
 
 export type CategoryCreateState = {
     status: 'idle' | 'success' | 'error' | 'validation'
@@ -28,7 +29,7 @@ export async function categoryCreate(
 
     try {
         const response = await categoryService.add(validated.data)
-        revalidatePath('/dashboard/categories')
+        revalidatePath(Routes.Categories)
 
         return {
             status: 'success',
@@ -61,7 +62,7 @@ export async function categoryUpdate(
     try {
         const response = await categoryService.update(validated.data, id)
 
-        revalidatePath('/dashboard/categories')
+        revalidatePath(Routes.Categories)
 
         return {
             status: 'success',
@@ -86,7 +87,7 @@ export async function categoryDelete(categoryId: Category['id']) {
         }
     }
 
-    revalidatePath('/dashboard/categories') // مسیر واقعی صفحهٔ لیست
+    revalidatePath(Routes.Categories) // مسیر واقعی صفحهٔ لیست
     return {
         status: 'success' as const,
         message: 'Category deleted.',
