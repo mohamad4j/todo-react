@@ -48,4 +48,6 @@ export const taskSchema = z.object({
         z.iso.datetime({ local: true, precision: -1 }).nullable(),
     ),
 });
+export const taskStatusSchema = z.enum(["todo", "doing", "done"]);
+
 

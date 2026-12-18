@@ -3,7 +3,7 @@ import UiCard from "@/components/ui/card/Card";
 import UiButton from "@/components/ui/button/Button";
 import FormInput from "@/components/ui/form/FormInput";
 import { Plus } from 'lucide-react'
-import {useState,useEffect,useActionState,useId} from "react";
+import {useState,useActionState,useId} from "react";
 import { toast } from 'sonner'
 import {
     categoryCreate,
@@ -26,29 +26,25 @@ export default function CategoryForm({category, onSuccess}: CategoryFormProps) {
     const [name, setName] = useState(category?.name ?? '')
     const [selectedColor, setSelectedColor] = useState(category?.color ?? '')
 
-    const [state, formAction, isPending] =   useActionState<CategoryCreateState, FormData>(
+    const [, formAction, isPending] =   useActionState<CategoryCreateState, FormData>(
         async (prevState, formData) => {
             const result = category
             ? await categoryUpdate(category.id, prevState, formData)
             : await categoryCreate(prevState, formData)
-
-            if (result.status === 'success' && !category) {
+            console.log(result)
+            if (result.status === 'success') {
                 setName('')
                 setSelectedColor('')
+                toast.success(result.message);
+                onSuccess?.();
+            } else if (result.status === "error" || result.status === "validation") {
+                toast.error(result.message);
             }
 
             return result
         },
         { status: 'idle', message: '' },
     )
-    useEffect(() => {
-        if (state.status === 'success') {
-            toast.success(state.message)
-            onSuccess?.()
-        } else if (state.status === 'error' || state.status === 'validation') {
-            toast.error(state.message)
-        }
-    }, [state, onSuccess])
     const formId = useId()
 
     const colorsMap = colors.map((color) => {

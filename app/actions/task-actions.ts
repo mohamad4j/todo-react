@@ -1,6 +1,6 @@
 'use server'
 
-import { taskSchema} from "@/utils/validations";
+import {taskSchema, taskStatusSchema} from "@/utils/validations";
 import {revalidatePath} from "next/cache";
 import {taskService} from "@/services/taskService";
 import type {Category} from "@/types/category";
@@ -96,5 +96,20 @@ export async function taskDelete(taskId: Task['id']) {
     return {
         status: 'success' as const,
         message: 'Task deleted.',
+    }
+}
+export async function taskUpdateStatus(id: number, status: unknown) {
+    const parsed = taskStatusSchema.safeParse(status);
+
+    if (!Number.isSafeInteger(id) || id < 1 || !parsed.success) {
+        return { ok: false, message: "Invalid task or status." } as const;
+    }
+
+    try {
+        await taskService.updateStatus(id, parsed.data);
+        revalidatePath(Routes.Tasks);
+        return { ok: true } as const;
+    } catch {
+        return { ok: false, message: "Could not move the task. Try again." } as const;
     }
 }

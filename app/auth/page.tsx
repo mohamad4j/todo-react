@@ -1,6 +1,6 @@
 'use client'
 import {useActionState} from "react";
-import FormInput from '@/components/ui/form/Input'
+import FormInput from '@/components/ui/form/FormInput'
 import UiButton from '@/components/ui/button/Button'
 import {siteConfig} from "@/constants/sites";
 import UiCard from "@/components/ui/card/Card";

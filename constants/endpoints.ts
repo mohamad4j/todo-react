@@ -15,6 +15,7 @@ export const ENDPOINTS = {
         ALL: "/todos",
         CREATE: "/todos",
         UPDATE: (id: number) => `/todos/${id}`,
+        UPDATE_STATUS: (id: number) => `/todos/${id}/status`,
         DELETE: (id: number) => `/todos/${id}`,
     }
 }
